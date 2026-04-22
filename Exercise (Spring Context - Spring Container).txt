@@ -1,0 +1,116 @@
+Q1:
+there is One path to run:
+1- getMessage1()
+--The output is:
+	hey from message1
+--The spring poll has:
+	-- String :"1" 
+* there is only one method *
+Q2:
+there is One path to run:
+1- getMessage1() - getMessage2()
+--The output is:
+	hey from message1
+	hey from message2
+--The spring poll has:
+	-- String :"1" 
+	-- String :"1"
+* There is one path because the method getMessage2() is depended on getMessage1().
+	so the method getMessage1() start first *
+Q3:
+there is there paths to run:
+1- getMessage1() - getMessage3() - getMessage2()
+2- getMessage3() - getMessage2() - getMessage1()
+2- getMessage3() - getMessage1() - getMessage2()
+
+--The first output is:
+	hey from message1
+	hey from message3
+	hey from message2
+
+--The second output is:
+	hey from message3
+	hey from message2
+	hey from message1
+
+--The third output is:
+	hey from message3
+	hey from message1
+	hey from message2
+	
+	
+--The spring poll has:
+	-- String :"1" 
+	-- String :"3"
+	-- String :"3"
+* There is there path because the method getMessage2() is depended on getMessage3().
+	and method getMessage1() dose not depended on any Qualifier *
+Q4:
+there is 6 paths to run:
+1- getMessage1() - MainController() - getMessage3() - getMessage2()
+2- getMessage3() - getMessage2() - getMessage1() - MainController()
+3- getMessage3() - getMessage1() - getMessage2() - MainController()
+4- getMessage3() - getMessage1() - MainController() - getMessage2()
+5- getMessage1() - getMessage3() - MainController() - getMessage2()
+6- getMessage1() - getMessage3() - getMessage2() - MainController() 
+
+--The first output is:
+	hey from message1
+	hey from Main controller
+	hey from message3
+	hey from message2
+
+--The second output is:
+	hey from message3
+	hey from message2
+	hey from message1
+	hey from Main controller
+
+--The third output is:
+	hey from message3
+	hey from message1
+	hey from message2
+	hey from Main controller
+
+--The 4 output is:
+	hey from message3
+	hey from message1
+	hey from Main controller
+	hey from message2
+--The 5 output is:
+	hey from message1
+	hey from message3
+	hey from Main controller
+	hey from message2
+--The 6 output is:
+	hey from message1
+	hey from message3
+	hey from message2
+	hey from Main controller
+	
+--The spring poll has:
+	-- String :"1" 
+	-- String :"3"
+	-- String :"3"
+Q5:
+there is one paths to run:
+1- getMessage3() - getMessage2() - MainController() - getMessage1()  
+
+--The first output is:
+	hey from message3
+	hey from message2
+	hey from Main controller
+	hey from message1
+	
+--The spring poll has:
+	-- String :"1" 
+	-- String :"3"
+	-- String :"3"
+
+* There is one path because the method getMessage3() is the only method that dose not 	depend on other methods, while other methods depends on each other.
+	method getMessage1() depended on MainController() constructor to start and 	MainController() can not start without getMessage2() which need the output of 
+	getMessage3() *
+
+
+
+
